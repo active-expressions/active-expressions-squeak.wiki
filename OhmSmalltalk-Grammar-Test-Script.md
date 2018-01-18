@@ -1,3 +1,4 @@
+```smalltalk
 shortStream := (FileDirectory uri: 'fileouts') newFileNamed: 'short.md'.
 longStream := (FileDirectory uri: 'fileouts') newFileNamed: 'long.md'.
 
@@ -68,3 +69,4 @@ shortStream
 	nextPut: counter.
 shortStream close.
 longStream close.
+```
