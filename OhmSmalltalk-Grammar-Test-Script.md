@@ -18,7 +18,7 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 			| methodsToTest |
 			methodsToTest := class methodDict values.
 			methodsToTest := methodsToTest sorted: [:a :b | a selector <= b selector].
-			('Testing ' , class printString , ' for compile errors.')
+			('Checking ' , class printString , ' for compile errors.')
 				displayProgressFrom: 1
 				to: methodsToTest size
 				during: [:methodBar |
@@ -30,7 +30,7 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 						[newSource := rewriter value: (grammar)]
 							ifError: [errorType := #rewriter].
 						errorType == #none ifTrue: [
-							[Compiler format: newSource in: class notifying: nil]
+							[Compiler parse: newSource in: class notifying: nil]
 								ifError: [errorType := #compiler]].
 						
 						errorType ~= #none ifTrue: [
@@ -65,9 +65,9 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 			classBar value: classIndex]].
 shortStream 
 	crlf; nextPutAll: 'Number of Errors: ';
-	nextPut: errorCounter; crlf;
+	nextPutAll: errorCounter printString; crlf;
 	nextPutAll: 'Total Number of Methods: ';
-	nextPut: counter.
+	nextPutAll: counter printString.
 shortStream close.
 longStream close.
 ```
