@@ -1,25 +1,27 @@
-```smalltalk
 shortStream := (FileDirectory uri: 'fileouts') newFileNamed: 'short.md'.
-shortStream nextPutAll: '```'; cr.
 longStream := (FileDirectory uri: 'fileouts') newFileNamed: 'long.md'.
 
-rewriter := (OhmSmalltalk synthesizedAttribute: AExpInstanceVariableAssignmentRewriter new).
-rewriter variablesToBeReplaced: #().
+rewriter := (OhmSmalltalk synthesizedAttribute: OhmSourceRewriter new).
 
 counter := 0.
 errorCounter := 0.
 
+classesToTest := Smalltalk allClasses.
+classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 'Compiling code for every method of every class.'
 	displayProgressFrom: 1
-	to: Smalltalk allClasses size
+	to: classesToTest size
 	during: [:classBar |
-		Smalltalk allClasses doWithIndex: [:class :classIndex |
+		classesToTest doWithIndex: [:class :classIndex |
+			| methodsToTest |
+			methodsToTest := class methodDict values.
+			methodsToTest := methodsToTest sorted: [:a :b | a selector <= b selector].
 			('Testing ' , class printString , ' for compile errors.')
 				displayProgressFrom: 1
-				to: class methodDict values size
+				to: methodsToTest size
 				during: [:methodBar |
-					class methodDict values doWithIndex: [:method :methodIndex |
-						| source newSource errorType |
+					methodsToTest doWithIndex: [:method :methodIndex |
+						| source newSource errorType grammar |
 						errorType := #none.
 						source := method getSource.
 						grammar := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
@@ -35,32 +37,34 @@ errorCounter := 0.
 								nextPutAll: class printString;
 								nextPutAll: ' >> ';
 								nextPutAll: method selector;
-								nextPut: $`; cr;
-								nextPutAll: '```smalltalk'; cr;
-								nextPutAll: method getSource; cr;
-								nextPutAll: '```'; cr.
+								nextPut: $`; crlf;
+								nextPutAll: '```smalltalk';  crlf;
+								nextPutAll: method getSource; crlf;
+								nextPutAll: '```'; crlf.
 							
 							errorType == #compiler ifTrue: [
 								longStream
-									nextPutAll: '##### Rewriter Output'; cr;
-								 	nextPutAll: '```smalltalk```'; cr;
-									nextPutAll: newSource; cr;
-									nextPutAll: '```'; cr].
+									nextPutAll: '##### Rewriter Output'; crlf;
+								 	nextPutAll: '```smalltalk'; crlf;
+									nextPutAll: newSource; crlf;
+									nextPutAll: '```'; crlf].
 
 							longStream
-								cr; nextPutAll: '---'; cr; cr.
+								crlf; nextPutAll: '---'; crlf; crlf.
 								
 							shortStream
 								nextPutAll: class printString;
 								nextPutAll: ' >> ';
-								nextPutAll: method selector;
-								nextPut: $`; cr;
-								nextPutAll: '```'.
+								nextPutAll: method selector; crlf.
 							
 							errorCounter := errorCounter + 1].
 						counter := counter + 1.
 						methodBar value: methodIndex]].
 			classBar value: classIndex]].
+shortStream 
+	crlf; nextPutAll: 'Number of Errors: ';
+	nextPut: errorCounter; crlf;
+	nextPutAll: 'Total Number of Methods: ';
+	nextPut: counter.
 shortStream close.
 longStream close.
-```
