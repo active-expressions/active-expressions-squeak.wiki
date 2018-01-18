@@ -23,9 +23,10 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 				to: methodsToTest size
 				during: [:methodBar |
 					methodsToTest doWithIndex: [:method :methodIndex |
-						| source newSource errorType grammar |
+						| source newSource errorType grammar selector |
 						errorType := #none.
 						source := method getSource asString.
+						selector := method selector asString.
 						grammar := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
 						[newSource := rewriter value: (grammar)]
 							ifError: [errorType := #rewriter].
@@ -38,7 +39,7 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 								nextPutAll: '#### `';
 								nextPutAll: class printString;
 								nextPutAll: ' >> ';
-								nextPutAll: method selector asString;
+								nextPutAll: selector;
 								nextPut: $`; crlf;
 								nextPutAll: '```smalltalk';  crlf;
 								nextPutAll: source; crlf;
@@ -57,7 +58,7 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 							shortStream
 								nextPutAll: class printString;
 								nextPutAll: ' >> ';
-								nextPutAll: method selector; crlf.
+								nextPutAll: selector; crlf.
 							
 							errorCounter := errorCounter + 1].
 						counter := counter + 1.
