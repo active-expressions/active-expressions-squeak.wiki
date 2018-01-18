@@ -25,12 +25,12 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 					methodsToTest doWithIndex: [:method :methodIndex |
 						| source newSource errorType grammar |
 						errorType := #none.
-						source := method getSource.
+						source := method getSource asString.
 						grammar := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
 						[newSource := rewriter value: (grammar)]
 							ifError: [errorType := #rewriter].
 						errorType == #none ifTrue: [
-							[Compiler parse: newSource in: class notifying: nil]
+							[Compiler new parse: newSource in: class notifying: nil]
 								ifError: [errorType := #compiler]].
 						
 						errorType ~= #none ifTrue: [
@@ -38,10 +38,10 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 								nextPutAll: '#### `';
 								nextPutAll: class printString;
 								nextPutAll: ' >> ';
-								nextPutAll: method selector;
+								nextPutAll: method selector asString;
 								nextPut: $`; crlf;
 								nextPutAll: '```smalltalk';  crlf;
-								nextPutAll: method getSource; crlf;
+								nextPutAll: source; crlf;
 								nextPutAll: '```'; crlf.
 							
 							errorType == #compiler ifTrue: [
