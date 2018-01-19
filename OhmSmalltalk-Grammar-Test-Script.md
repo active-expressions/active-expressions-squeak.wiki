@@ -57,7 +57,6 @@ sortedResults do: [:result |
 	syntaxError := result at: 4.
 	selector := method selector.
 	source :=  method getSource asString withInternetLineEndings.
-	
 
 	longStream
 		nextPutAll: '#### `';
@@ -105,13 +104,11 @@ shortStream
 	nextPutAll: '```'; crlf.
 
 sortedResults do: [:result |
-	| class method errorType syntaxError selector source |
+	| class method errorType selector |
 	class := result at: 1.
 	method := result at: 2.
 	errorType := result at: 3.
-	syntaxError := result at: 4.
 	selector := method selector.
-	source :=  method getSource asString withInternetLineEndings.
 
 	errorType == #compiler
 		ifTrue: [shortStream nextPutAll: '[C] ']
