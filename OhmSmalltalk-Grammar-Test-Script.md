@@ -42,14 +42,14 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 								nextPutAll: selector;
 								nextPut: $`; crlf;
 								nextPutAll: '```smalltalk';  crlf;
-								nextPutAll: source; crlf;
+								nextPutAll: source withInternetLineEndings; crlf;
 								nextPutAll: '```'; crlf.
 							
 							errorType == #compiler ifTrue: [
 								longStream
 									nextPutAll: '##### Rewriter Output'; crlf;
 								 	nextPutAll: '```smalltalk'; crlf;
-									nextPutAll: newSource; crlf;
+									nextPutAll: newSource withInternetLineEndings; crlf;
 									nextPutAll: '```'; crlf].
 
 							longStream
