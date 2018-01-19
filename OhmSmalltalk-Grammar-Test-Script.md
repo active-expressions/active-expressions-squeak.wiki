@@ -25,7 +25,7 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 					methodsToTest doWithIndex: [:method :methodIndex |
 						| source newSource errorType grammar selector |
 						errorType := #none.
-						source := method getSource asString.
+						source := method getSource.
 						selector := method selector asString.
 						grammar := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
 						[newSource := rewriter value: (grammar)]
@@ -54,6 +54,10 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 
 							longStream
 								crlf; nextPutAll: '---'; crlf; crlf.
+
+							errorType == #compiler
+								ifTrue: [	shortStream nextPutAll: '[·] ']
+								ifFalse: [shortStream nextPutAll: '[C] '].
 								
 							shortStream
 								nextPutAll: class printString;
