@@ -3,8 +3,6 @@
 shortStream := (FileDirectory uri: 'fileouts') newFileNamed: 'short.md'.
 longStream := (FileDirectory uri: 'fileouts') newFileNamed: 'long.md'.
 
-rewriter := (OhmSmalltalk synthesizedAttribute: OhmSourceRewriter new).
-
 counter := 0.
 errorCounter := 0.
 
@@ -30,6 +28,8 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 						matchResult := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
 						matchResult failed ifTrue: [errorType := #rewriter].
 						errorType == #none ifTrue: [
+							| rewriter |
+							rewriter := OhmSmalltalk synthesizedAttribute: OhmSourceRewriter new.
 							newSource := rewriter value: matchResult.
 							[Compiler new parse: newSource in: class notifying: nil]
 								ifError: [errorType := #compiler]].
