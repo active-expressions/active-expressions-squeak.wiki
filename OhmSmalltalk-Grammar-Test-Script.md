@@ -1,4 +1,3 @@
-```smalltalk
 | shortStream longStream rewriter counter errorCounter classesToTest |
 shortStream := (FileDirectory uri: 'fileouts') newFileNamed: 'short.md'.
 longStream := (FileDirectory uri: 'fileouts') newFileNamed: 'long.md'.
@@ -23,14 +22,14 @@ classesToTest := classesToTest sorted: [:a :b | a printString <= b printString].
 				to: methodsToTest size
 				during: [:methodBar |
 					methodsToTest doWithIndex: [:method :methodIndex |
-						| source newSource errorType grammar selector |
+						| source newSource errorType matchResult selector |
 						errorType := #none.
-						source := method getSource.
+						source := method getSource asString.
 						selector := method selector asString.
-						grammar := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
-						[newSource := rewriter value: (grammar)]
-							ifError: [errorType := #rewriter].
+						matchResult := OhmSmalltalk match: source startingFrom: #MethodDeclaration.
+						matchResult failed ifTrue: [errorType := #rewriter].
 						errorType == #none ifTrue: [
+							newSource := rewriter value: matchResult.
 							[Compiler new parse: newSource in: class notifying: nil]
 								ifError: [errorType := #compiler]].
 						
@@ -75,4 +74,3 @@ shortStream
 	nextPutAll: counter printString.
 shortStream close.
 longStream close.
-```
