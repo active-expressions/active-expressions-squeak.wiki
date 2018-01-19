@@ -1,5 +1,5 @@
 ```smalltalk
-| shortStream longStream rewriter counter errorCounter classesToTest |
+| shortStream longStream counter errorCounter classesToTest |
 shortStream := (FileDirectory uri: 'fileouts') newFileNamed: 'short.md'.
 longStream := (FileDirectory uri: 'fileouts') newFileNamed: 'long.md'.
 
