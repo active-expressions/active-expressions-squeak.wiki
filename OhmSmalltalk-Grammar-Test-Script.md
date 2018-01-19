@@ -95,7 +95,7 @@ shortStream
 	nextPutAll: 'Total Number of Methods ';
 	nextPutAll: counter printString; crlf;
 	nextPutAll: 'Total Number of Errors ';
-	nextPutAll: errorCounter printString; crlf;
+	nextPutAll: errorCount printString; crlf;
 	nextPutAll: 'Rewriter Errors ';
 	nextPutAll: rewriterErrorCount printString; crlf;
 	nextPutAll: 'Compiler Errors ';
@@ -114,7 +114,7 @@ sortedResults do: [:result |
 	source :=  method getSource asString withInternetLineEndings.
 
 	errorType == #compiler
-		ifTrue: [	shortStream nextPutAll: '[C] ']
+		ifTrue: [shortStream nextPutAll: '[C] ']
 		ifFalse: [shortStream nextPutAll: '[·] '].
 
 	shortStream
